@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>2027 부산 국가유산 방문의 해 — 부캉이 가족 찾기 미션지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. White Porcelain Ivory & Goryeo Celadon Jade Palette */
+      --background: #faf7f0;                 /* 백자 아이보리 */
+      --surface-container-low: #ffffff;      /* 순백 백자 유약 카드 */
+      --surface-container: #f2efe5;          /* 연한 도자기 흙톤 */
+      --surface-container-high: #e6e1d3;     /* 비활성 트랙, 모래톤 */
+
+      /* Ink */
+      --on-surface: #283330;                 /* 부드러운 수묵 차콜 */
+      --on-surface-variant: #56635f;         /* 도자기 돌빛 회색 */
+
+      /* Rules */
+      --outline: #89a89e;                    /* 연한 비취 테두리 */
+      --outline-variant: #dfd9ca;            /* 아이보리 헤어라인 */
+
+      /* Accents: Goryeo Celadon Jade + Pastel Character Accents */
+      --primary: #2d7a68;                    /* 고려청자 비취색 (고대비 텍스트/버튼용) */
+      --on-primary: #ffffff;
+      --primary-container: #d8efe7;          /* 화사한 파스텔 비취 배경 */
+      --on-primary-container: #1b4d41;       /* 깊은 비취 잉크 */
+      --celadon-soft: #85c7b5;               /* 일러스트/배지용 파스텔 청자빛 */
+
+      --secondary: #4e83a6;                  /* 분청/파스텔 블루 보조 */
+      --secondary-container: #e0f0fa;        /* 콩이 파스텔 블루 배경 */
+      --on-secondary-container: #1f4f6e;     /* 콩이 딥 블루 잉크 */
+
+      --tertiary: #b85d79;                   /* 별이 파스텔 핑크 포인트 (고대비) */
+      --tertiary-container: #fce4ec;         /* 별이 파스텔 핑크 배경 */
+      --on-tertiary-container: #742c43;      /* 별이 딥 로즈 잉크 */
+
+      --warm-accent: #a66238;                /* 테라코타/도자기 굽 힌트 */
+      --warm-container: #faeadf;
+      --on-warm-container: #6b3b1e;
+
+      --kongi-body: #9bd2ef;                 /* 콩이 파스텔 블루 */
+      --kongi-belly: #f3fafe;
+      --kongi-fin: #5fa8d3;
+      --byeoli-body: #f7bdd0;                /* 별이 파스텔 핑크 */
+      --byeoli-belly: #fff5f8;
+      --byeoli-fin: #e489a7;
+      --bukangi-body: #85c7b5;               /* 부캉이 비취색 */
+      --bukangi-belly: #effaf6;
+      --bukangi-fin: #429682;
+      --blush-pink: #f49eb3;
+      --gold-sparkle: #eab349;
+      --gold-container: #fef5df;
+      --on-gold-container: #734f08;
+
+      --error: #c23934;
+      --on-error: #ffffff;
+      --positive: #2d7a68;
+      --warning: #b86e18;
+      --focus: #2d7a68;
+
+      /* Data series */
+      --data-1: #2d7a68;
+      --data-2: #4e83a6;
+      --data-3: #b85d79;
+      --data-4: #eab349;
+      --data-context: #d6d0c1;
+
+      /* Fonts */
+      --font-headline: 'Jua', 'Quicksand', 'Noto Sans KR', sans-serif;
+      --font-body: 'Noto Sans KR', 'Quicksand', sans-serif;
+      --font-label: 'Quicksand', 'Noto Sans KR', sans-serif;
+
+      /* Type scale (Focused Tool + Friendly Mobile) */
+      --display-size: clamp(1.55rem, 1.3rem + 1vw, 1.9rem);
+      --headline-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.38rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.125rem);
+      --body-size: 0.96875rem;
+      --label-size: 0.78rem;
+
+      /* Shape (Sticker-inspired soft pills & rounded cards) */
+      --rounded: 1.25rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Style effects (Tinted soft celadon/pastel shadows, zero grey drop shadow) */
+      --shadow-celadon: 0 8px 24px rgb(45 122 104 / 0.09);
+      --shadow-celadon-deep: 0 12px 28px rgb(45 122 104 / 0.20);
+      --shadow-blue: 0 8px 22px rgb(78 131 166 / 0.11);
+      --shadow-pink: 0 8px 22px rgb(184 93 121 / 0.11);
+      --shadow-warm: 0 8px 22px rgb(166 98 56 / 0.11);
+      --pop-scale: scale(1.025);
+      --lift: translateY(-3px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Mobile-first App Shell (QR Prototype Container) */
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) var(--space-2xl);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .pill-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-celadon);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-icon-btn:hover { transform: var(--pop-scale); background: var(--primary-container); }
+    .pill-icon-btn:active { transform: scale(0.96); }
+
+    /* Hero Header */
+    .hero-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-lg);
+      box-shadow: var(--shadow-celadon);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--warm-container);
+      color: var(--on-warm-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-title .accent-jade { color: var(--primary); }
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 34ch;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    /* Segmented Navigation Tabs (Mission Tour vs Guide & Schedule) */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .tab-btn {
+      min-height: 46px;
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+    }
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-celadon);
+    }
+    .tab-btn:not(.is-active):hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Tab Panels */
+    .tab-panel { display: none; flex-direction: column; gap: var(--space-lg); }
+    .tab-panel.is-active { display: flex; }
+
+    /* Puzzle & Progress Summary Card */
+    .puzzle-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-celadon);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .puzzle-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .puzzle-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .progress-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    /* 6-Piece Picture Puzzle Grid */
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      transition: gap var(--dur-long) var(--ease-out);
+    }
+    .puzzle-grid.is-complete {
+      gap: 0;
+      background: var(--primary-container);
+      box-shadow: var(--shadow-celadon-deep);
+    }
+    .puzzle-tile {
+      position: relative;
+      aspect-ratio: 100 / 90;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: var(--surface-container-low);
+      border: 1.5px dashed var(--outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-short) var(--ease-out);
+    }
+    .puzzle-tile.is-unlocked {
+      border: 0;
+      animation: puzzlePop var(--dur-long) var(--ease-bounce);
+    }
+    .puzzle-grid.is-complete .puzzle-tile {
+      border-radius: 0;
+    }
+    .puzzle-tile svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .puzzle-lock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .puzzle-tile.is-unlocked .puzzle-lock-overlay {
+      display: none;
+    }
+
+    @keyframes puzzlePop {
+      0% { transform: scale(0.86); opacity: 0.5; }
+      60% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Quick Demo / Letter Actions Row */
+    .utility-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Big Pill Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-pill:hover { transform: var(--pop-scale); }
+    .btn-pill:active { transform: scale(0.96); }
+    .btn-pill:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-celadon);
+      width: 100%;
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-celadon-deep); }
+
+    .btn-completed {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      width: 100%;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      box-shadow: var(--shadow-blue);
+    }
+
+    .btn-pink {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-gold {
+      background: var(--gold-sparkle);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-warm);
+      width: 100%;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+
+    /* Footprint Timeline Connector */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .footprint-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs) 0;
+      gap: 4px;
+    }
+    .footprint-svg {
+      width: 64px;
+      height: 54px;
+      display: block;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .footprint-connector.is-done .footprint-path {
+      opacity: 1;
+    }
+    .footprint-connector:not(.is-done) .footprint-path {
+      opacity: 0.48;
+    }
+
+    /* Step Card */
+    .step-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-celadon);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step-card[data-theme="blue"] { box-shadow: var(--shadow-blue); }
+    .step-card[data-theme="pink"] { box-shadow: var(--shadow-pink); }
+    .step-card[data-theme="warm"] { box-shadow: var(--shadow-warm); }
+    .step-card.is-done {
+      border-color: var(--celadon-soft);
+    }
+
+    .step-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .step-badge-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .step-num-pill {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .zone-pill {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-pill.is-done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .step-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    /* Scene Illustration Frame */
+    .scene-frame {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 170px;
+      position: relative;
+      overflow: hidden;
+    }
+    .scene-frame svg {
+      width: 100%;
+      max-width: 340px;
+      height: 168px;
+      display: block;
+    }
+
+    /* Character Speech Bubble */
+    .speech-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .speech-row.is-pink {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .speech-row.is-jade {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .speaker-tag {
+      flex-shrink: 0;
+      background: var(--surface-container-low);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .speech-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    /* Mission Task Box */
+    .mission-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mission-box-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .mission-box-title {
+      margin: 0;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .mission-box-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Optional Interactive Mini-Helpers inside cards */
+    .mini-quiz-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+    }
+    .quiz-btn:hover { transform: var(--pop-scale); }
+    .quiz-btn.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-btn.is-wrong {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .quiz-feedback {
+      margin: 0;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 1.2em;
+    }
+
+    /* Wish Input inside Step 5 */
+    .input-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .pill-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    /* Hint Card Reveal */
+    .hint-reveal {
+      background: var(--warm-container);
+      color: var(--on-warm-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+      animation: fadeSlideUp var(--dur-long) var(--ease-out);
+    }
+    .hint-reveal.is-visible { display: flex; }
+    .hint-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .hint-quote {
+      margin: 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Market Bonus Card */
+    .bonus-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .info-chip {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Guide & Schedule Tab Styles */
+    .guide-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-celadon);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .route-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .route-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .route-num {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      flex-shrink: 0;
+    }
+    .route-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .route-zone { font-weight: 700; font-size: 0.9375rem; color: var(--on-surface); }
+    .route-desc { font-size: var(--label-size); color: var(--on-surface-variant); }
+
+    /* Filter Pills for Timetable */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .schedule-item {
+      background: var(--background);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .schedule-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .schedule-tag {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .schedule-tag.is-craft {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .schedule-tag.is-ceremony {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .schedule-time {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .schedule-name { font-weight: 700; color: var(--on-surface); margin: 0; }
+    .schedule-detail { font-size: 0.875rem; color: var(--on-surface-variant); margin: 0; }
+
+    /* Facility Grid */
+    .facility-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .facility-item {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .facility-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .facility-icon-circle.is-pink {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .facility-icon-circle.is-blue {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .facility-icon-circle.is-warm {
+      background: var(--warm-container);
+      color: var(--on-warm-container);
+    }
+    .facility-title { font-weight: 700; font-size: 0.9375rem; color: var(--on-surface); margin: 0; }
+    .facility-desc { font-size: 0.8125rem; color: var(--on-surface-variant); margin: 0; line-height: 1.45; }
+
+    /* Modal Overlays (Intro Letter & Completion Certificate) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgb(40 51 48 / 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 50;
+    }
+    .modal-backdrop.is-open { display: flex; }
+
+    .letter-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--shadow-celadon-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      animation: modalPop var(--dur-long) var(--ease-bounce);
+    }
+    .letter-paper {
+      background: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .letter-quote {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .letter-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Fireworks Canvas inside Celebration Modal */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      display: none;
+    }
+    #fireworks-canvas.is-active { display: block; }
+
+    .cert-card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface-container-low);
+      border: 3px solid var(--celadon-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--shadow-celadon-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      z-index: 65;
+      animation: modalPop var(--dur-long) var(--ease-bounce);
+    }
+    .cert-stamp-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--gold-container);
+      color: var(--on-gold-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .cert-ticket-box {
+      width: 100%;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px dashed var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .cert-code {
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Footer & Proposal Context Note */
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      padding: var(--space-md) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    @keyframes modalPop {
+      0% { transform: scale(0.9) translateY(14px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes fadeSlideUp {
+      0% { transform: translateY(8px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm) var(--space-sm) var(--space-xl); }
+      .facility-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fireworks & Sparkles Canvas -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+      <div class="brand-chip" id="top-brand-chip">
+        <i data-lucide="sparkles" width="15" height="15"></i>
+        <span id="txt-brand-badge">2027 부산 국가유산 방문의 해</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="pill-icon-btn" id="btn-open-letter" onclick="openLetterModal()">
+          <i data-lucide="mail" width="16" height="16"></i>
+          <span id="txt-btn-letter">엄마의 편지</span>
+        </button>
+        <button type="button" class="pill-icon-btn" id="btn-lang-toggle" onclick="toggleLanguage()" aria-label="Switch Language">
+          <i data-lucide="globe" width="16" height="16"></i>
+          <span id="txt-lang-label">English</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Static Hero Header -->
+    <header class="hero-header">
+      <span class="hero-kicker" id="txt-hero-kicker">부산, 시간을 빚다 · BUSAN: SHAPING TIME</span>
+      <h1 class="hero-title" id="txt-hero-title">부캉이 가족의 <span class="accent-jade">도자기 대모험</span></h1>
+      <p class="hero-subtitle" id="txt-hero-subtitle">콩이·별이와 함께 여섯 곳의 도자기 보물을 탐험하며 엄마 부캉이를 찾아 떠나보아요!</p>
+      <div class="hero-meta-row">
+        <span class="meta-pill" id="txt-meta-date">
+          <i data-lucide="calendar" width="14" height="14"></i>
+          <span>2027.05.22 개막 (예정)</span>
+        </span>
+        <span class="meta-pill" id="txt-meta-place">
+          <i data-lucide="map-pin" width="14" height="14"></i>
+          <span>부산시민공원 일원</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Segmented Navigation -->
+    <nav class="nav-tabs" aria-label="페이지 탭 전환">
+      <button type="button" class="tab-btn is-active" id="tab-btn-mission" onclick="switchTab('mission')">
+        <i data-lucide="footprints" width="18" height="18"></i>
+        <span id="txt-tab-mission">미션 투어</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-guide" onclick="switchTab('guide')">
+        <i data-lucide="compass" width="18" height="18"></i>
+        <span id="txt-tab-guide">안내·시간표</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: MISSION TOUR -->
+    <section id="panel-mission" class="tab-panel is-active">
+      <!-- 6-Piece Picture Puzzle & Progress Card -->
+      <article class="puzzle-card">
+        <div class="puzzle-header">
+          <h2 class="puzzle-title" id="txt-puzzle-title">도자기 그림 퍼즐 모으기</h2>
+          <span class="progress-badge" id="txt-progress-count">0 / 6 완료</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill-bar"></div>
+        </div>
+        <div class="puzzle-grid" id="puzzle-grid" aria-label="6조각 도자기 그림 퍼즐">
+          <!-- Populated dynamically by JS -->
+        </div>
+        <div class="utility-pill-row">
+          <button type="button" class="btn-pill btn-gold" id="btn-view-cert" style="display: none;" onclick="openCelebration(true)">
+            <i data-lucide="award" width="20" height="20"></i>
+            <span id="txt-view-cert">완주 인증서 &amp; 기념품 수령증 보기</span>
+          </button>
+          <button type="button" class="btn-pill btn-ghost" id="btn-reset-demo" onclick="handleResetDemo(this)">
+            <i data-lucide="rotate-ccw" width="15" height="15"></i>
+            <span id="txt-reset-demo">시연 초기화</span>
+          </button>
+          <button type="button" class="btn-pill btn-ghost" id="btn-complete-all-demo" onclick="completeAllForDemo()">
+            <i data-lucide="sparkles" width="15" height="15"></i>
+            <span id="txt-demo-all">완주 시연 미리보기</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Vertical Scroll Footprint Timeline (Steps 1 to 6) -->
+      <div class="timeline-container" id="mission-timeline">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Optional Free Space: MARKET ZONE -->
+      <article class="bonus-card" id="market-bonus-card">
+        <div class="step-top-row">
+          <span class="zone-pill" id="txt-market-pill">FREE ZONE · MARKET</span>
+          <span class="status-pill" id="txt-market-badge">자유 관람 공간</span>
+        </div>
+        <h3 class="step-heading" id="txt-market-title">STEP 7. 모험을 마치고 즐기는 부산</h3>
+        <p class="speech-text" id="txt-market-desc">미션을 모두 마친 뒤에는 도자기 작가 플리마켓과 귀여운 부캉이 굿즈, 맛있는 부산 미식 거리에서 여유롭게 휴식을 즐겨보세요.</p>
+        <div class="chip-row" id="txt-market-chips">
+          <span class="info-chip">도자기 플리마켓</span>
+          <span class="info-chip">부캉이 굿즈</span>
+          <span class="info-chip">부산 미식 거리</span>
+          <span class="info-chip">가족 휴게존</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: GUIDE & SCHEDULE -->
+    <section id="panel-guide" class="tab-panel">
+      <!-- Recommended Route -->
+      <article class="guide-card">
+        <h2 class="section-title">
+          <i data-lucide="map" width="22" height="22"></i>
+          <span id="txt-route-title">추천 관람 동선 안내</span>
+        </h2>
+        <p class="speech-text" id="txt-route-intro">캐릭터 발자국 그래픽을 따라 1번부터 6번까지 순서대로 이동하시면 이야기가 자연스럽게 이어집니다. 중간 구역부터 자유롭게 참여하셔도 괜찮아요!</p>
+        <div class="route-list" id="route-list">
+          <!-- Populated dynamically -->
+        </div>
+      </article>
+
+      <!-- Performance & Craft Schedule -->
+      <article class="guide-card">
+        <h2 class="section-title">
+          <i data-lucide="clock" width="22" height="22"></i>
+          <span id="txt-schedule-title">공연·체험 프로그램 시간표</span>
+        </h2>
+        <div class="filter-row" role="group" aria-label="프로그램 분류">
+          <button type="button" class="filter-pill is-active" data-filter="all" onclick="setScheduleFilter('all')" id="filter-all">전체 보기</button>
+          <button type="button" class="filter-pill" data-filter="ceremony" onclick="setScheduleFilter('ceremony')" id="filter-ceremony">개막·공연</button>
+          <button type="button" class="filter-pill" data-filter="craft" onclick="setScheduleFilter('craft')" id="filter-craft">도자기 체험</button>
+        </div>
+        <div class="schedule-list" id="schedule-list">
+          <!-- Populated dynamically -->
+        </div>
+        <p class="facility-desc" id="txt-schedule-note">* 세부 시간과 3일 운영 확대 일정은 장소 협의 및 발주처 승인 후 최종 확정됩니다.</p>
+      </article>
+
+      <!-- Facilities & Accessibility -->
+      <article class="guide-card">
+        <h2 class="section-title">
+          <i data-lucide="heart-handshake" width="22" height="22"></i>
+          <span id="txt-facility-title">편의·안전·접근성 안내</span>
+        </h2>
+        <div class="facility-grid" id="facility-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </article>
+    </section>
+
+    <!-- Proposal & Source Grounding Footer -->
+    <footer class="footer-note">
+      <div id="txt-footer-credit">주최·주관: 국가유산청 · 부산광역시(문화유산과)</div>
+      <div id="txt-footer-notice">본 프로토타입은 「2027 부산 국가유산 방문의 해 축제 기획안 수정·구체화본(부산, 시간을 빚다)」을 바탕으로 제작된 시연용 웹페이지입니다.</div>
+    </footer>
+  </main>
+
+  <!-- INTRO MODAL: MOM'S LETTER -->
+  <div class="modal-backdrop" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="txt-letter-heading">
+    <div class="letter-modal-card">
+      <span class="hero-kicker" id="txt-letter-kicker">모험의 시작 · WELCOME ZONE</span>
+      <h2 class="hero-title" id="txt-letter-heading">엄마 부캉이의 편지</h2>
+      <div class="scene-frame" id="letter-scene-box" style="width: 100%;">
+        <!-- Populated by JS -->
+      </div>
+      <div class="letter-paper">
+        <p class="letter-quote" id="txt-letter-quote">“부산 곳곳에 숨겨진 도자기의 비밀을 찾아보렴. 아름다운 무늬와 빛을 따라오면 엄마를 만날 수 있을 거야!”</p>
+        <p class="letter-desc" id="txt-letter-desc">잠시 한눈을 판 사이 사라진 엄마 부캉이! 귀여운 아기 상어 콩이·별이의 친구가 되어 6개 구역의 도자기 미션을 완료하고 그림 퍼즐을 완성해 보세요.</p>
+      </div>
+      <button type="button" class="btn-pill btn-primary" onclick="closeLetterModal()" id="btn-start-adventure">
+        <i data-lucide="footprints" width="20" height="20"></i>
+        <span id="txt-letter-start">부캉이 찾으러 출발하기!</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- COMPLETION MODAL: CELEBRATION & SOUVENIR CERTIFICATE -->
+  <div class="modal-backdrop" id="celebration-modal" role="dialog" aria-modal="true" aria-labelledby="txt-cert-heading">
+    <div class="cert-card">
+      <span class="cert-stamp-seal" id="txt-cert-seal">
+        <i data-lucide="sparkles" width="15" height="15"></i>
+        <span>6 / 6 MISSION COMPLETE!</span>
+      </span>
+      <h2 class="hero-title" id="txt-cert-heading">엄마 부캉이를 찾았어요!</h2>
+      <div class="scene-frame" id="cert-scene-box" style="width: 100%;">
+        <!-- Populated by JS -->
+      </div>
+      <p class="letter-desc" id="txt-cert-desc">축하해요! 고려청자·분청사기·조선백자의 아름다운 빛과 무늬를 따라 여섯 곳의 보물을 모두 모았습니다.</p>
+      <div class="cert-ticket-box">
+        <span class="input-label" id="txt-cert-ticket-label" style="color: var(--on-primary-container);">현장 기념품 수령용 완주 인증서</span>
+        <span class="cert-code" id="txt-cert-code">BUSAN-2027-BUKANGI-06</span>
+        <span class="facility-desc" id="txt-cert-venue" style="color: var(--on-primary-container);">FINAL ZONE 기념품 배부대에 이 화면을 보여주세요!</span>
+        <span class="facility-desc" id="txt-cert-wish-preview" style="color: var(--on-primary-container); font-weight: 700;"></span>
+      </div>
+      <button type="button" class="btn-pill btn-primary" onclick="closeCelebrationModal()" id="btn-close-cert">
+        <i data-lucide="check" width="20" height="20"></i>
+        <span id="txt-cert-close">미션지 화면으로 돌아가기</span>
+      </button>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & I18N DATA (Backtick template literals for defensive safety)
+    // =========================================================================
+    const appState = {
+      lang: `ko`,
+      activeTab: `mission`,
+      scheduleFilter: `all`,
+      completedSteps: [],
+      quizSolved: false,
+      wishText: ``,
+      introDismissed: false
+    };
+
+    const COPY = {
+      ko: {
+        brandBadge: `2027 부산 국가유산 방문의 해`,
+        btnLetter: `엄마의 편지`,
+        langToggle: `English`,
+        heroKicker: `부산, 시간을 빚다 · BUSAN: SHAPING TIME`,
+        heroTitleHtml: `부캉이 가족의 <span class="accent-jade">도자기 대모험</span>`,
+        heroSubtitle: `콩이·별이와 함께 여섯 곳의 도자기 보물을 탐험하며 엄마 부캉이를 찾아 떠나보아요!`,
+        metaDate: `2027.05.22 개막 (예정)`,
+        metaPlace: `부산시민공원 일원`,
+        tabMission: `미션 투어`,
+        tabGuide: `안내·시간표`,
+        puzzleTitle: `도자기 그림 퍼즐 모으기`,
+        progressSuffix: `완료`,
+        viewCert: `완주 인증서 & 기념품 수령증 보기`,
+        resetDemo: `시연 초기화`,
+        resetArm: `한 번 더 누르면 초기화`,
+        demoAll: `완주 시연 미리보기`,
+        stampBtn: `미션 완료 도장 찍기!`,
+        stampedBtn: `미션 완료! (도장 꾹)`,
+        statusWaiting: `미션 대기`,
+        statusDone: `완료!`,
+        missionLabel: `현장 미션`,
+        criteriaPrefix: `완료 기준: `,
+        hintLabel: `엄마의 힌트 카드가 도착했어요!`,
+        quizLabel: `깜짝 퀴즈: 고려청자의 대표 빛깔은 무엇일까요?`,
+        quizOpt1: `은은한 비취색`,
+        quizOpt2: `새빨간 루비색`,
+        quizCorrectMsg: `정답이에요! 비취색 청자를 기억하며 도장을 찍어보세요.`,
+        quizWrongMsg: `힌트: 푸른 옥을 닮은 맑고 은은한 비취색이랍니다!`,
+        wishInputLabel: `내 소원 그릇에 담을 소원 한 줄 (선택)`,
+        wishPlaceholder: `예: 우리 가족 모두 건강하게 해주세요!`,
+        marketPill: `FREE ZONE · MARKET`,
+        marketBadge: `자유 관람 공간`,
+        marketTitle: `STEP 7. 모험을 마치고 즐기는 부산`,
+        marketDesc: `미션을 모두 마친 뒤에는 도자기 작가 플리마켓과 귀여운 부캉이 굿즈, 맛있는 부산 미식 거리에서 여유롭게 휴식을 즐겨보세요.`,
+        marketChips: [`도자기 플리마켓`, `부캉이 굿즈`, `부산 미식 거리`, `가족 휴게존`],
+        letterKicker: `모험의 시작 · WELCOME ZONE`,
+        letterHeading: `엄마 부캉이의 편지`,
+        letterQuote: `“부산 곳곳에 숨겨진 도자기의 비밀을 찾아보렴. 아름다운 무늬와 빛을 따라오면 엄마를 만날 수 있을 거야!”`,
+        letterDesc: `잠시 한눈을 판 사이 사라진 엄마 부캉이! 귀여운 아기 상어 콩이·별이의 친구가 되어 6개 구역의 도자기 미션을 완료하고 그림 퍼즐을 완성해 보세요.`,
+        letterStart: `부캉이 찾으러 출발하기!`,
+        certHeading: `엄마 부캉이를 찾았어요!`,
+        certDesc: `축하해요! 고려청자·분청사기·조선백자의 아름다운 빛과 무늬를 따라 여섯 곳의 보물을 모두 모았습니다.`,
+        certTicketLabel: `현장 기념품 수령용 완주 인증서`,
+        certVenue: `FINAL ZONE 기념품 배부대에 이 화면을 보여주세요!`,
+        certClose: `미션지 화면으로 돌아가기`,
+        certWishPrefix: `나의 소원: `,
+        routeTitle: `추천 관람 동선 안내`,
+        routeIntro: `캐릭터 발자국 그래픽을 따라 1번부터 6번까지 순서대로 이동하시면 이야기가 자연스럽게 이어집니다. 중간 구역부터 자유롭게 참여하셔도 괜찮아요!`,
+        scheduleTitle: `공연·체험 프로그램 시간표`,
+        filterAll: `전체 보기`,
+        filterCeremony: `개막·공연`,
+        filterCraft: `도자기 체험`,
+        scheduleNote: `* 세부 시간과 3일 운영 확대 일정은 장소 협의 및 발주처 승인 후 최종 확정됩니다.`,
+        facilityTitle: `편의·안전·접근성 안내`,
+        footerCredit: `주최·주관: 국가유산청 · 부산광역시(문화유산과)`,
+        footerNotice: `본 프로토타입은 「2027 부산 국가유산 방문의 해 축제 기획안 수정·구체화본(부산, 시간을 빚다)」을 바탕으로 제작된 시연용 웹페이지입니다. (콩이·별이는 기획안 작업명)`
+      },
+      en: {
+        brandBadge: `2027 Busan National Heritage Year`,
+        btnLetter: `Mom's Letter`,
+        langToggle: `한국어`,
+        heroKicker: `BUSAN: SHAPING TIME · Opening Festival`,
+        heroTitleHtml: `Bukangi Family's <span class="accent-jade">Ceramic Adventure</span>`,
+        heroSubtitle: `Join baby sharks Kongi & Byeoli to explore six ceramic zones and reunite with Mom Bukangi!`,
+        metaDate: `Opens May 22, 2027 (TBD)`,
+        metaPlace: `Busan Citizens Park`,
+        tabMission: `Mission Tour`,
+        tabGuide: `Guide & Schedule`,
+        puzzleTitle: `Ceramic Picture Puzzle`,
+        progressSuffix: `Done`,
+        viewCert: `View Completion Certificate & Gift Pass`,
+        resetDemo: `Reset Demo`,
+        resetArm: `Tap again to reset`,
+        demoAll: `Preview Full Completion`,
+        stampBtn: `Tap to Stamp Mission!`,
+        stampedBtn: `Completed! (Stamped)`,
+        statusWaiting: `Ready`,
+        statusDone: `Done!`,
+        missionLabel: `Zone Mission`,
+        criteriaPrefix: `How to complete: `,
+        hintLabel: `Mom's Hint Card Unlocked!`,
+        quizLabel: `Quick Quiz: What is the signature color of Goryeo Celadon?`,
+        quizOpt1: `Jade Green`,
+        quizOpt2: `Bright Ruby Red`,
+        quizCorrectMsg: `Correct! Now tap the stamp button below.`,
+        quizWrongMsg: `Hint: It shines like clear, serene jade green!`,
+        wishInputLabel: `Write a short wish for your Wish Bowl (optional)`,
+        wishPlaceholder: `e.g., Wishing happiness and health for my family!`,
+        marketPill: `FREE ZONE · MARKET`,
+        marketBadge: `Open Anytime`,
+        marketTitle: `STEP 7. Enjoy Busan After the Adventure`,
+        marketDesc: `Browse local ceramic artisan flea markets, adorable Bukangi goods, and Busan gourmet stalls at your own pace.`,
+        marketChips: [`Ceramic Flea Market`, `Bukangi Goods`, `Busan Food Street`, `Family Lounge`],
+        letterKicker: `Story Start · WELCOME ZONE`,
+        letterHeading: `A Letter from Mom Bukangi`,
+        letterQuote: `“Go find the secrets of Korean ceramics hidden across Busan. Follow the lovely patterns and light, and you will find me!”`,
+        letterDesc: `Mom Bukangi slipped away while admiring the ceramics! Help Kongi and Byeoli complete 6 zone missions to piece together the picture puzzle.`,
+        letterStart: `Start the Adventure!`,
+        certHeading: `You Found Mom Bukangi!`,
+        certDesc: `Congratulations! You followed the glow of Celadon, Buncheong, and White Porcelain to collect all six puzzle pieces.`,
+        certTicketLabel: `Official Souvenir Redemption Pass`,
+        certVenue: `Show this screen at the FINAL ZONE Gift Booth!`,
+        certClose: `Back to Mission Sheet`,
+        certWishPrefix: `Your Wish: `,
+        routeTitle: `Recommended Route`,
+        routeIntro: `Follow the character footprints from Zone 1 to Zone 6 for the full story. You can also jump in at any zone freely!`,
+        scheduleTitle: `Performances & Craft Schedule`,
+        filterAll: `All`,
+        filterCeremony: `Stage & Parade`,
+        filterCraft: `Ceramic Crafts`,
+        scheduleNote: `* Exact showtimes and 3-day extension are subject to venue approval.`,
+        facilityTitle: `Accessibility, Safety & Facilities`,
+        footerCredit: `Hosted by: Korea Heritage Service · Busan Metropolitan City`,
+        footerNotice: `Interactive QR prototype based on the 2027 Busan National Heritage Year Proposal (Kongi & Byeoli are working character names).`
+      }
+    };
+
+    const STEPS_DATA = [
+      {
+        step: 1,
+        zone: `WELCOME ZONE`,
+        theme: `blue`,
+        speechTone: `blue`,
+        scene: `surprised`,
+        speaker: { ko: `콩이`, en: `Kongi` },
+        title: { ko: `엄마 부캉이가 사라졌어요!`, en: `Mom Bukangi Disappeared!` },
+        speech: {
+          ko: `어? 엄마가 도자기를 보러 가셨다가 이 편지만 남겨두셨어요! 우리와 함께 첫 번째 편지 조각을 찾아볼까요?`,
+          en: `Oh! Mom left this note behind while exploring ceramics. Let's find the first letter pieces together!`
+        },
+        missionTitle: { ko: `엄마의 첫 번째 편지 찾기`, en: `Find Mom's First Letter` },
+        missionDesc: {
+          ko: `WELCOME ZONE 입구 주변에 숨겨진 편지 조각을 찾아 문장을 완성해 보세요.`,
+          en: `Spot the letter clues near the Welcome Zone entrance to complete Mom's message.`
+        },
+        criteria: {
+          ko: `편지 조각을 찾아 미션북에 붙이거나 현장 운영요원에게 보여주세요.`,
+          en: `Match the letter clue or show it to a Welcome Zone guide staff.`
+        },
+        hint: {
+          ko: `“엄마는 부산의 오래된 도자기 속에 숨겨진 아름다운 무늬를 찾아갔어!”`,
+          en: `“Mom went looking for the lovely patterns hidden in Korea's traditional ceramics!”`
+        }
+      },
+      {
+        step: 2,
+        zone: `HERITAGE ZONE`,
+        theme: `celadon`,
+        speechTone: `pink`,
+        scene: `curious`,
+        speaker: { ko: `별이`, en: `Byeoli` },
+        title: { ko: `엄마가 남긴 도자기의 비밀`, en: `Secrets of Korean Ceramics` },
+        speech: {
+          ko: `와, 맑은 비취색 고려청자부터 자유로운 분청사기, 순백의 조선백자까지! 전시 패널 속 비밀 무늬를 함께 관찰해 보아요.`,
+          en: `Look at the jade Goryeo celadon, playful buncheong, and pure Joseon white porcelain! Let's inspect the patterns.`
+        },
+        missionTitle: { ko: `도자기의 무늬를 찾아라!`, en: `Spot the Ceramic Patterns!` },
+        missionDesc: {
+          ko: `고려청자·분청사기·조선백자 전시를 살펴보고 무늬와 색깔 퀴즈를 맞혀보세요.`,
+          en: `Explore the exhibition panels and solve a simple color & pattern question.`
+        },
+        criteria: {
+          ko: `전시 패널 속 지정 문양을 찾거나 아래 깜짝 퀴즈를 확인하고 도장을 받으세요.`,
+          en: `Find the pattern on display or check the mini quiz below to earn your stamp.`
+        },
+        hint: {
+          ko: `“엄마는 아름다운 무늬를 직접 만들어 볼 수 있는 곳으로 갔어!”`,
+          en: `“Mom headed to a place where you can craft beautiful ceramic patterns yourself!”`
+        },
+        hasQuiz: true
+      },
+      {
+        step: 3,
+        zone: `EXPERIENCE ZONE`,
+        theme: `pink`,
+        speechTone: `pink`,
+        scene: `crafting`,
+        speaker: { ko: `별이`, en: `Byeoli` },
+        title: { ko: `나만의 도자기 만들기`, en: `Craft Your Own Ceramic Gift` },
+        speech: {
+          ko: `조물조물 흙을 빚고 전통 문양 도장을 콕콕! 엄마에게 선물할 멋진 작품을 만들어 보아요.`,
+          en: `Let's press traditional pattern stamps and create a special ceramic gift for Mom!`
+        },
+        missionTitle: { ko: `엄마에게 줄 선물 만들기`, en: `Make a Gift for Mom` },
+        missionDesc: {
+          ko: `도자기 문양 스탬프 꾸미기(5~10분) 또는 부캉이 접시 꾸미기 체험에 참여해 보세요.`,
+          en: `Join the easy pattern-stamping craft (5–10 min) or plate decorating workshop.`
+        },
+        criteria: {
+          ko: `완성한 작품을 운영요원에게 보여주고 확인 도장을 받으세요. (가마 소성 품목은 추후 수령 안내)`,
+          en: `Show your finished craft to the booth staff to receive your stamp.`
+        },
+        hint: {
+          ko: `“엄마는 아주 커다란 도자기가 있는 곳에서 우리를 기다리고 있을지도 몰라!”`,
+          en: `“Mom might be waiting where a giant ceramic sculpture towers over the park!”`
+        }
+      },
+      {
+        step: 4,
+        zone: `ART ZONE`,
+        theme: `blue`,
+        speechTone: `blue`,
+        scene: `amazed`,
+        speaker: { ko: `콩이`, en: `Kongi` },
+        title: { ko: `거대한 도자기 랜드`, en: `Giant Ceramic Air-Balloon Land` },
+        speech: {
+          ko: `우와, 하늘만큼 커다란 청자·백자 조형물과 반짝이는 미디어아트예요! 주변에 남은 엄마의 발자국 심볼을 찾아보아요.`,
+          en: `Whoa! Giant celadon and moon jar sculptures with glowing media art! Let's spot Mom's footprints around them.`
+        },
+        missionTitle: { ko: `엄마의 발자국을 찾아라!`, en: `Find Mom's Footprints!` },
+        missionDesc: {
+          ko: `대형 도자기 에어벌룬 주변 지정 위치에서 서로 다른 도자기 문양 심볼을 찾아보세요.`,
+          en: `Look around the giant ceramic air-balloons to spot hidden ceramic pattern symbols.`
+        },
+        criteria: {
+          ko: `문양 심볼을 확인하고 인증 사진을 찍은 뒤 완료 버튼을 눌러주세요.`,
+          en: `Find the symbols around the sculptures and tap to stamp your mission.`
+        },
+        hint: {
+          ko: `“엄마는 반짝이는 물빛이 보이는 곳으로 향했어!”`,
+          en: `“Mom walked toward the shimmering water lights!”`
+        }
+      },
+      {
+        step: 5,
+        zone: `WISH ZONE`,
+        theme: `warm`,
+        speechTone: `jade`,
+        scene: `wishing`,
+        speaker: { ko: `콩이·별이`, en: `Kongi & Byeoli` },
+        title: { ko: `소원을 빚다, 소원을 띄우다`, en: `Shape a Wish, Float a Bowl` },
+        speech: {
+          ko: `물 위에 둥실둥실 뜨는 방수 소원 그릇에 우리의 소원을 담아요. 엄마와 꼭 다시 만나게 해달라고 빌어볼까요?`,
+          en: `Let's write a wish on a floating ceramic-shaped bowl and place it gently on the illuminated water basin!`
+        },
+        missionTitle: { ko: `소원 그릇을 띄워라!`, en: `Float Your Wish Bowl!` },
+        missionDesc: {
+          ko: `소원 메시지를 적고 캐릭터 스티커로 꾸민 소원 그릇을 전용 순환식 수조에 띄워보세요.`,
+          en: `Decorate a safe floating wish bowl and set it afloat on the dedicated water basin.`
+        },
+        criteria: {
+          ko: `수조에 소원 그릇을 띄운 뒤 안전요원 확인을 받고 마지막 힌트를 열어보세요.`,
+          en: `Float your wish bowl at the Wish Basin and unlock the final clue!`
+        },
+        hint: {
+          ko: `“엄마는 모든 빛이 모이는 축제의 마지막 장소에서 기다리고 있어!”`,
+          en: `“Mom is waiting at the Final Stage where all the festival lights gather!”`
+        },
+        hasWishInput: true
+      },
+      {
+        step: 6,
+        zone: `FINAL ZONE`,
+        theme: `celadon`,
+        speechTone: `jade`,
+        scene: `reunion`,
+        speaker: { ko: `부캉이`, en: `Bukangi` },
+        title: { ko: `엄마 부캉이를 만나다!`, en: `Reunite with Mom Bukangi!` },
+        speech: {
+          ko: `드디어 모험을 끝내고 도착했구나! 콩이, 별이, 그리고 함께해 준 꼬마 탐험가 친구 정말 고마워요.`,
+          en: `You made it all the way here! Thank you so much for guiding Kongi and Byeoli back to me!`
+        },
+        missionTitle: { ko: `퍼즐 완성 & 엄마와 재회 인증`, en: `Complete Puzzle & Reunion Photo` },
+        missionDesc: {
+          ko: `6개의 힌트 퍼즐을 모두 모았어요! 아래 완료 버튼을 누르면 현장 기념품 수령용 완주 인증서가 열립니다.`,
+          en: `You've gathered all clues! Tap complete below to unveil your fireworks celebration & souvenir pass.`
+        },
+        criteria: {
+          ko: `재회 포토존에서 기념사진을 찍고 기념품 배부대에 완주 인증 화면을 보여주세요.`,
+          en: `Take a photo at the Reunion Zone and present your pass at the Gift Booth.`
+        },
+        hint: {
+          ko: `모든 모험이 완성되었습니다! 완주 인증서를 확인하고 한정 기념품을 받아가세요.`,
+          en: `Adventure complete! Show your pass to receive your limited Bukangi Family souvenir.`
+        }
+      }
+    ];
+
+    const ROUTE_DATA = [
+      { num: `01`, zone: `WELCOME ZONE`, ko: `안내 데스크 · 미션북 배부 · 첫 편지 찾기`, en: `Info Desk · Mission Sheet · First Letter` },
+      { num: `02`, zone: `HERITAGE ZONE`, ko: `청자·분청·백자 전시 · 문양 탐험`, en: `Celadon, Buncheong & Porcelain Exhibition` },
+      { num: `03`, zone: `EXPERIENCE ZONE`, ko: `문양 스탬프(5분) · 나만의 접시 공방`, en: `Pattern Stamping & Ceramic Workshops` },
+      { num: `04`, zone: `ART ZONE`, ko: `대형 도자기 에어벌룬 · 야간 미디어아트`, en: `Giant Ceramic Balloons & Media Art` },
+      { num: `05`, zone: `WISH ZONE`, ko: `방수 소원 그릇 띄우기 · 수중 조명`, en: `Floating Wish Bowls & Water Lights` },
+      { num: `06`, zone: `FINAL ZONE`, ko: `메인 무대 · 부캉이 가족 재회 · 완주 기념품`, en: `Main Stage · Family Reunion & Gift Booth` },
+      { num: `07`, zone: `MARKET ZONE`, ko: `도자기 플리마켓 · 굿즈 · 부산 미식 거리`, en: `Flea Market · Goods · Busan Food Street` }
+    ];
+
+    const SCHEDULE_DATA = [
+      {
+        cat: `ceremony`,
+        time: `Day 1 · 18:30 (예정)`,
+        timeEn: `Day 1 · 18:30 (TBD)`,
+        tagKo: `개막 세리머니`,
+        tagEn: `Opening`,
+        nameKo: `개막식 「시간이 빚어낸 빛」`,
+        nameEn: `Opening Ceremony: Light Shaped by Time`,
+        descKo: `오프닝 영상, 퓨전 국악 공연, 도자기 점등 퍼포먼스 및 부캉이 가족 등장`,
+        descEn: `Opening film, traditional fusion music, ceramic lighting show & character appearance`
+      },
+      {
+        cat: `ceremony`,
+        time: `상시 · 매시 정각(예정)`,
+        timeEn: `Hourly (TBD)`,
+        tagKo: `퍼레이드·미디어`,
+        tagEn: `Parade & Art`,
+        nameKo: `부캉이 가족 퍼레이드 & 미디어아트`,
+        nameEn: `Bukangi Family Parade & Media Art`,
+        descKo: `축제장 주요 구역 순회 포토타임 및 ‘청자의 빛·백자의 곡선’ 영상 상영`,
+        descEn: `Roaming character photo-time & ceramic light projections on sculpted objects`
+      },
+      {
+        cat: `craft`,
+        time: `상시 (5~10분)`,
+        timeEn: `Drop-in (5–10m)`,
+        tagKo: `EASY 체험`,
+        tagEn: `Easy Craft`,
+        nameKo: `도자기 문양 콕콕 (엽서·코스터)`,
+        nameEn: `Ceramic Pattern Stamping (Postcard/Coaster)`,
+        descKo: `전통 문양 스탬프로 나만의 기념 엽서와 코스터를 바로 완성해요`,
+        descEn: `Stamp traditional ceramic motifs onto postcards and coasters—take home immediately`
+      },
+      {
+        cat: `craft`,
+        time: `회차별 (20~30분)`,
+        timeEn: `Timed (20–30m)`,
+        tagKo: `NORMAL 체험`,
+        tagEn: `Workshop`,
+        nameKo: `나만의 부캉이 접시 꾸미기`,
+        nameEn: `Decorate Your Own Bukangi Plate`,
+        descKo: `초벌 도자기에 안료·전사 스티커로 꾸미기 (소성 후 별도 수령 안내)`,
+        descEn: `Decorate bisque ceramic ware with pigments & decals (post-firing pickup notice)`
+      },
+      {
+        cat: `craft`,
+        time: `2일 차 · 오후(예정)`,
+        timeEn: `Day 2 · PM (TBD)`,
+        tagKo: `SPECIAL 시연`,
+        tagEn: `Master Demo`,
+        nameKo: `도예 작가 물레 시연 및 토크`,
+        nameEn: `Ceramic Artist Wheel Demo & Talk`,
+        descKo: `지역 도예 작가의 생생한 물레 성형 시연과 작품 이야기 나누기`,
+        descEn: `Live pottery wheel demonstration and Q&A with local Busan ceramic artists`
+      }
+    ];
+
+    const FACILITY_DATA = [
+      {
+        tone: `blue`,
+        icon: `baby`,
+        titleKo: `유모차·휠체어 동선`,
+        titleEn: `Stroller & Wheelchair`,
+        descKo: `전 구역 평탄한 무장애 보행 폭과 회전 공간을 확보해 편안히 이동할 수 있어요.`,
+        descEn: `Step-free wide pathways and turning space across all 7 festival zones.`
+      },
+      {
+        tone: `pink`,
+        icon: `heart`,
+        titleKo: `수유실·가족 휴게존`,
+        titleEn: `Nursing & Lounge`,
+        descKo: `WELCOME·MARKET ZONE 인근에 수유실, 기저귀 교환대 및 그늘 쉼터가 마련됩니다.`,
+        descEn: `Nursing room, diaper station, and shaded seating near Welcome & Market Zones.`
+      },
+      {
+        tone: `celadon`,
+        icon: `droplets`,
+        titleKo: `화장실·손 씻기 시설`,
+        titleEn: `Restrooms & Washing`,
+        descKo: `공예 체험 후와 소원 수조 이용 후 바로 씻을 수 있는 세면·물기 관리 공간을 운영합니다.`,
+        descEn: `Handwashing stations placed right beside Craft and Wish Water zones.`
+      },
+      {
+        tone: `warm`,
+        icon: `shield-plus`,
+        titleKo: `의료지원·안전·다국어`,
+        titleEn: `Medical, Safety & Lang`,
+        descKo: `상주 의료·미아 보호소와 강풍/수조 안전요원 배치, 한·영·중 3개국어 안내를 제공합니다.`,
+        descEn: `On-site first aid, lost-child desk, water/wind safety staff & KO/EN/ZH support.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. EXPRESSIVE SVG CHARACTER & CERAMIC SCENE RENDERER
+    // =========================================================================
+    function getSharkMarkup(type, cx, cy, scale, pose, expr) {
+      let bodyColor = `var(--bukangi-body)`;
+      let bellyColor = `var(--bukangi-belly)`;
+      let finColor = `var(--bukangi-fin)`;
+      if (type === `kongi`) {
+        bodyColor = `var(--kongi-body)`;
+        bellyColor = `var(--kongi-belly)`;
+        finColor = `var(--kongi-fin)`;
+      } else if (type === `byeoli`) {
+        bodyColor = `var(--byeoli-body)`;
+        bellyColor = `var(--byeoli-belly)`;
+        finColor = `var(--byeoli-fin)`;
+      }
+
+      // Cute eyes & mouth variations
+      let eyes = `
+        <circle cx="-11" cy="-4" r="3.2" fill="var(--on-surface)" />
+        <circle cx="11" cy="-4" r="3.2" fill="var(--on-surface)" />
+        <circle cx="-10" cy="-5.2" r="1.1" fill="var(--surface-container-low)" />
+        <circle cx="12" cy="-5.2" r="1.1" fill="var(--surface-container-low)" />
+      `;
+      let mouth = `<path d="M -5 4 Q 0 9 5 4" fill="none" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round" />`;
+
+      if (expr === `surprised`) {
+        eyes = `
+          <circle cx="-11" cy="-5" r="4" fill="var(--on-surface)" />
+          <circle cx="11" cy="-5" r="4" fill="var(--on-surface)" />
+          <circle cx="-9.8" cy="-6.2" r="1.4" fill="var(--surface-container-low)" />
+          <circle cx="12.2" cy="-6.2" r="1.4" fill="var(--surface-container-low)" />
+        `;
+        mouth = `<ellipse cx="0" cy="5.5" rx="3.4" ry="4.2" fill="var(--blush-pink)" stroke="var(--on-surface)" stroke-width="2" />`;
+      } else if (expr === `happy` || expr === `wishing` || expr === `reunion`) {
+        eyes = `
+          <path d="M -15 -3 Q -11 -9 -7 -3" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M 7 -3 Q 11 -9 15 -3" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round" />
+        `;
+        mouth = `<path d="M -6 3 Q 0 10 6 3" fill="none" stroke="var(--on-surface)" stroke-width="2.3" stroke-linecap="round" />`;
+      } else if (expr === `amazed`) {
+        eyes = `
+          <circle cx="-11" cy="-5" r="4.2" fill="var(--on-surface)" />
+          <circle cx="11" cy="-5" r="4.2" fill="var(--on-surface)" />
+          <circle cx="-10" cy="-6.5" r="1.7" fill="var(--gold-sparkle)" />
+          <circle cx="12" cy="-6.5" r="1.7" fill="var(--gold-sparkle)" />
+        `;
+        mouth = `<path d="M -4 4 Q 0 10 4 4 Z" fill="var(--blush-pink)" stroke="var(--on-surface)" stroke-width="1.8" />`;
+      }
+
+      // Accessory per character
+      let accessory = ``;
+      if (type === `bukangi`) {
+        accessory = `
+          <circle cx="15" cy="-23" r="4.5" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.8" />
+          <circle cx="21" cy="-19" r="3.2" fill="var(--blush-pink)" stroke="var(--on-surface)" stroke-width="1.6" />
+        `;
+      } else if (type === `byeoli`) {
+        accessory = `
+          <polygon points="14,-25 16,-20 21,-20 17,-17 18.5,-12 14,-15 9.5,-12 11,-17 7,-20 12,-20" fill="var(--gold-sparkle)" stroke="var(--on-surface)" stroke-width="1.4" stroke-linejoin="round" />
+        `;
+      } else if (type === `kongi`) {
+        accessory = `
+          <path d="M -9 -25 Q 0 -33 9 -25 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.8" />
+        `;
+      }
+
+      // Fin pose
+      let leftFin = `<ellipse cx="-26" cy="10" rx="8" ry="5" transform="rotate(-28 -26 10)" fill="${finColor}" stroke="var(--on-surface)" stroke-width="2.2" />`;
+      let rightFin = `<ellipse cx="26" cy="10" rx="8" ry="5" transform="rotate(28 26 10)" fill="${finColor}" stroke="var(--on-surface)" stroke-width="2.2" />`;
+      if (pose === `wave`) {
+        rightFin = `<ellipse cx="28" cy="-2" rx="9" ry="5" transform="rotate(-35 28 -2)" fill="${finColor}" stroke="var(--on-surface)" stroke-width="2.2" />`;
+      } else if (pose === `hug`) {
+        leftFin = `<ellipse cx="-25" cy="4" rx="9" ry="5" transform="rotate(15 -25 4)" fill="${finColor}" stroke="var(--on-surface)" stroke-width="2.2" />`;
+        rightFin = `<ellipse cx="25" cy="4" rx="9" ry="5" transform="rotate(-15 25 4)" fill="${finColor}" stroke="var(--on-surface)" stroke-width="2.2" />`;
+      }
+
+      return `
+        <g transform="translate(${cx}, ${cy}) scale(${scale})">
+          <!-- Cute Shark Tail -->
+          <path d="M 22 14 Q 36 8 38 0 Q 33 12 37 22 Q 29 20 21 18 Z" fill="${finColor}" stroke="var(--on-surface)" stroke-width="2.2" stroke-linejoin="round" />
+          <!-- Top Dorsal Fin -->
+          <path d="M -7 -25 Q -2 -42 9 -24 Z" fill="${finColor}" stroke="var(--on-surface)" stroke-width="2.2" stroke-linejoin="round" />
+          <!-- Side Fins -->
+          ${leftFin}
+          ${rightFin}
+          <!-- Round Ceramic-Glaze Body -->
+          <ellipse cx="0" cy="0" rx="28" ry="25" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="2.5" />
+          <!-- Belly Patch -->
+          <path d="M -21 7 Q 0 25 21 7 Q 13 22 0 23 Q -13 22 -21 7 Z" fill="${bellyColor}" />
+          <ellipse cx="0" cy="12" rx="18" ry="10" fill="${bellyColor}" />
+          <!-- Porcelain Glaze Highlight -->
+          <path d="M -18 -14 Q -10 -21 0 -19" fill="none" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+          <!-- Blush Cheeks -->
+          <ellipse cx="-16" cy="3" rx="4.2" ry="2.6" fill="var(--blush-pink)" opacity="0.75" />
+          <ellipse cx="16" cy="3" rx="4.2" ry="2.6" fill="var(--blush-pink)" opacity="0.75" />
+          <!-- Face -->
+          ${eyes}
+          ${mouth}
+          ${accessory}
+        </g>
+      `;
+    }
+
+    function getSceneSvg(sceneKey) {
+      const bgClouds = `
+        <circle cx="48" cy="34" r="18" fill="var(--primary-container)" opacity="0.45" />
+        <circle cx="295" cy="38" r="22" fill="var(--tertiary-container)" opacity="0.55" />
+        <ellipse cx="170" cy="148" rx="135" ry="12" fill="var(--surface-container)" />
+      `;
+
+      if (sceneKey === `letter`) {
+        return `
+          <svg viewBox="0 0 340 168" aria-hidden="true">
+            ${bgClouds}
+            <!-- Goryeo Celadon Vase -->
+            <g transform="translate(88, 92)">
+              <ellipse cx="0" cy="12" rx="20" ry="28" fill="var(--celadon-soft)" stroke="var(--on-surface)" stroke-width="2.2" />
+              <rect x="-8" y="-22" width="16" height="12" rx="4" fill="var(--celadon-soft)" stroke="var(--on-surface)" stroke-width="2.2" />
+              <ellipse cx="0" cy="-22" rx="11" ry="3.5" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+              <path d="M -8 5 Q 0 12 8 5" fill="none" stroke="var(--surface-container-low)" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <!-- Floating Letter -->
+            <g transform="translate(248, 86) rotate(-6)">
+              <rect x="-26" y="-18" width="52" height="36" rx="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.2" />
+              <path d="M -25 -15 L 0 3 L 25 -15" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="0" cy="4" r="5.5" fill="var(--blush-pink)" stroke="var(--on-surface)" stroke-width="1.6" />
+            </g>
+            ${getSharkMarkup(`bukangi`, 170, 92, 1.35, `wave`, `happy`)}
+          </svg>
+        `;
+      }
+
+      if (sceneKey === `surprised`) {
+        return `
+          <svg viewBox="0 0 340 168" aria-hidden="true">
+            ${bgClouds}
+            <!-- Shock Marks & Question -->
+            <text x="72" y="42" font-family="var(--font-headline)" font-size="22" fill="var(--secondary)">?</text>
+            <text x="256" y="42" font-family="var(--font-headline)" font-size="22" fill="var(--tertiary)">!</text>
+            <!-- Letter Scroll in Center -->
+            <g transform="translate(170, 112)">
+              <rect x="-22" y="-15" width="44" height="30" rx="6" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.2" />
+              <path d="M -21 -12 L 0 2 L 21 -12" fill="none" stroke="var(--on-surface)" stroke-width="2" />
+              <circle cx="0" cy="3" r="4.5" fill="var(--celadon-soft)" stroke="var(--on-surface)" stroke-width="1.5" />
+            </g>
+            ${getSharkMarkup(`kongi`, 108, 96, 1.05, `wave`, `surprised`)}
+            ${getSharkMarkup(`byeoli`, 232, 96, 1.05, `default`, `surprised`)}
+          </svg>
+        `;
+      }
+
+      if (sceneKey === `curious`) {
+        return `
+          <svg viewBox="0 0 340 168" aria-hidden="true">
+            ${bgClouds}
+            <!-- Pedestal & Celadon Maebyeong Vase -->
+            <rect x="144" y="122" width="52" height="22" rx="6" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+            <g transform="translate(170, 82)">
+              <path d="M -15 -34 L 15 -34 L 22 -14 Q 26 8 14 38 L -14 38 Q -26 8 -22 -14 Z" fill="var(--celadon-soft)" stroke="var(--on-surface)" stroke-width="2.2" stroke-linejoin="round" />
+              <ellipse cx="0" cy="-34" rx="15" ry="4" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+              <!-- Cloud & Crane Inlay Pattern -->
+              <circle cx="0" cy="-4" r="10" fill="none" stroke="var(--surface-container-low)" stroke-width="2" stroke-dasharray="3 2" />
+              <path d="M -6 -4 Q 0 -10 6 -4" fill="none" stroke="var(--surface-container-low)" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <!-- Magnifying Glass -->
+            <g transform="translate(132, 86) rotate(-25)">
+              <circle cx="0" cy="0" r="14" fill="var(--secondary-container)" fill-opacity="0.65" stroke="var(--on-surface)" stroke-width="2.4" />
+              <line x1="0" y1="14" x2="0" y2="28" stroke="var(--warm-accent)" stroke-width="4" stroke-linecap="round" />
+            </g>
+            ${getSharkMarkup(`kongi`, 82, 102, 0.95, `wave`, `default`)}
+            ${getSharkMarkup(`byeoli`, 258, 102, 0.95, `default`, `happy`)}
+          </svg>
+        `;
+      }
+
+      if (sceneKey === `crafting`) {
+        return `
+          <svg viewBox="0 0 340 168" aria-hidden="true">
+            ${bgClouds}
+            <!-- Pottery Wheel & Clay Bowl -->
+            <g transform="translate(170, 126)">
+              <ellipse cx="0" cy="14" rx="34" ry="8" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+              <rect x="-10" y="0" width="20" height="14" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="2" />
+              <ellipse cx="0" cy="0" rx="28" ry="7" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+              <!-- Shaped Clay Pot -->
+              <path d="M -14 -2 Q -18 -20 -10 -28 L 10 -28 Q 18 -20 14 -2 Z" fill="var(--warm-container)" stroke="var(--on-surface)" stroke-width="2.2" />
+              <ellipse cx="0" cy="-28" rx="10" ry="3" fill="var(--warm-accent)" opacity="0.45" stroke="var(--on-surface)" stroke-width="1.8" />
+            </g>
+            <!-- Cute Stamp Tool -->
+            <g transform="translate(226, 62) rotate(18)">
+              <rect x="-6" y="-12" width="12" height="18" rx="5" fill="var(--warm-accent)" stroke="var(--on-surface)" stroke-width="1.8" />
+              <circle cx="0" cy="8" r="8" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="1.8" />
+            </g>
+            ${getSharkMarkup(`kongi`, 95, 102, 0.98, `hug`, `happy`)}
+            ${getSharkMarkup(`byeoli`, 245, 102, 0.98, `hug`, `default`)}
+          </svg>
+        `;
+      }
+
+      if (sceneKey === `amazed`) {
+        return `
+          <svg viewBox="0 0 340 168" aria-hidden="true">
+            ${bgClouds}
+            <!-- Giant Baekja Moon Jar Air-Balloon -->
+            <g transform="translate(170, 66)">
+              <circle cx="0" cy="0" r="44" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.4" />
+              <ellipse cx="0" cy="-42" rx="16" ry="5" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+              <path d="M -24 -18 Q -12 -32 6 -28" fill="none" stroke="var(--primary-container)" stroke-width="4" stroke-linecap="round" />
+              <!-- Festival Bunting -->
+              <path d="M -38 8 Q 0 22 38 8" fill="none" stroke="var(--celadon-soft)" stroke-width="2" />
+              <polygon points="-16,13 -10,22 -4,15" fill="var(--kongi-body)" />
+              <polygon points="-2,16 4,25 10,15" fill="var(--byeoli-body)" />
+              <polygon points="12,14 18,22 22,12" fill="var(--gold-sparkle)" />
+            </g>
+            ${getSharkMarkup(`kongi`, 86, 114, 0.9, `wave`, `amazed`)}
+            ${getSharkMarkup(`byeoli`, 254, 114, 0.9, `wave`, `amazed`)}
+          </svg>
+        `;
+      }
+
+      if (sceneKey === `wishing`) {
+        return `
+          <svg viewBox="0 0 340 168" aria-hidden="true">
+            ${bgClouds}
+            <!-- Water Basin -->
+            <ellipse cx="170" cy="132" rx="122" ry="22" fill="var(--secondary-container)" stroke="var(--primary)" stroke-width="2.2" />
+            <ellipse cx="170" cy="130" rx="88" ry="13" fill="none" stroke="var(--surface-container-low)" stroke-width="2" />
+            <!-- Floating Ceramic Wish Bowl -->
+            <g transform="translate(170, 120)">
+              <path d="M -22 -4 Q 0 14 22 -4 Z" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.2" />
+              <ellipse cx="0" cy="-4" rx="22" ry="5.5" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2" />
+              <circle cx="0" cy="-9" r="5" fill="var(--gold-sparkle)" />
+            </g>
+            <!-- Floating Sparkles -->
+            <circle cx="145" cy="86" r="3" fill="var(--gold-sparkle)" />
+            <circle cx="195" cy="82" r="3.5" fill="var(--gold-sparkle)" />
+            ${getSharkMarkup(`kongi`, 88, 96, 0.95, `hug`, `wishing`)}
+            ${getSharkMarkup(`byeoli`, 252, 96, 0.95, `hug`, `wishing`)}
+          </svg>
+        `;
+      }
+
+      // reunion
+      return `
+        <svg viewBox="0 0 340 168" aria-hidden="true">
+          ${bgClouds}
+          <!-- Warm Reunion Glow -->
+          <circle cx="170" cy="88" r="64" fill="var(--primary-container)" opacity="0.55" />
+          <!-- Floating Hearts -->
+          <path d="M 164 26 C 164 21 157 21 157 26 C 157 31 164 35 164 35 C 164 35 171 31 171 26 C 171 21 164 21 164 26 Z" fill="var(--blush-pink)" />
+          <path d="M 114 38 C 114 34 108 34 108 38 C 108 42 114 45 114 45 C 114 45 120 42 120 38 C 120 34 114 34 114 38 Z" fill="var(--gold-sparkle)" />
+          <path d="M 226 38 C 226 34 220 34 220 38 C 220 42 226 45 226 45 C 226 45 232 42 232 38 C 232 34 226 34 226 38 Z" fill="var(--blush-pink)" />
+          ${getSharkMarkup(`bukangi`, 170, 92, 1.25, `hug`, `reunion`)}
+          ${getSharkMarkup(`kongi`, 104, 108, 0.92, `hug`, `reunion`)}
+          ${getSharkMarkup(`byeoli`, 236, 108, 0.92, `hug`, `reunion`)}
+        </svg>
+      `;
+    }
+
+    // Unified 300x180 Panorama Artwork sliced into 6 tiles (viewBox slices)
+    function getPuzzleTileSvg(tileIndex) {
+      const col = tileIndex % 3;
+      const row = Math.floor(tileIndex / 3);
+      const vx = col * 100;
+      const vy = row * 90;
+
+      return `
+        <svg viewBox="${vx} ${vy} 100 90" aria-hidden="true">
+          <!-- Sky & Pastel Ceramic Backdrop -->
+          <rect x="0" y="0" width="300" height="180" fill="var(--background)" />
+          <circle cx="150" cy="86" r="78" fill="var(--primary-container)" />
+          <!-- Decorative Cloud & Stars -->
+          <circle cx="48" cy="34" r="18" fill="var(--secondary-container)" />
+          <circle cx="252" cy="34" r="18" fill="var(--tertiary-container)" />
+          <circle cx="90" cy="28" r="4" fill="var(--gold-sparkle)" />
+          <circle cx="212" cy="28" r="4" fill="var(--gold-sparkle)" />
+          <!-- Giant Moon Jar behind Family -->
+          <circle cx="150" cy="72" r="36" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" />
+          <ellipse cx="150" cy="37" rx="14" ry="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+          <!-- Ground Water Ripples -->
+          <ellipse cx="150" cy="158" rx="135" ry="18" fill="var(--secondary-container)" />
+          <ellipse cx="150" cy="158" rx="92" ry="9" fill="var(--surface-container-low)" opacity="0.6" />
+          <!-- Family Trio -->
+          ${getSharkMarkup(`bukangi`, 150, 102, 1.08, `hug`, `reunion`)}
+          ${getSharkMarkup(`kongi`, 64, 114, 0.85, `wave`, `happy`)}
+          ${getSharkMarkup(`byeoli`, 236, 114, 0.85, `wave`, `happy`)}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. RENDER FUNCTIONS
+    // =========================================================================
+    function renderStaticText() {
+      const t = COPY[appState.lang];
+      const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+      document.documentElement.lang = appState.lang === `ko` ? `ko` : `en`;
+
+      setText(`txt-brand-badge`, t.brandBadge);
+      setText(`txt-btn-letter`, t.btnLetter);
+      setText(`txt-lang-label`, t.langToggle);
+      setText(`txt-hero-kicker`, t.heroKicker);
+      setHtml(`txt-hero-title`, t.heroTitleHtml);
+      setText(`txt-hero-subtitle`, t.heroSubtitle);
+
+      const metaDate = document.querySelector(`#txt-meta-date span`);
+      if (metaDate) metaDate.textContent = t.metaDate;
+      const metaPlace = document.querySelector(`#txt-meta-place span`);
+      if (metaPlace) metaPlace.textContent = t.metaPlace;
+
+      setText(`txt-tab-mission`, t.tabMission);
+      setText(`txt-tab-guide`, t.tabGuide);
+      setText(`txt-puzzle-title`, t.puzzleTitle);
+      setText(`txt-view-cert`, t.viewCert);
+      setText(`txt-reset-demo`, t.resetDemo);
+      setText(`txt-demo-all`, t.demoAll);
+
+      setText(`txt-market-pill`, t.marketPill);
+      setText(`txt-market-badge`, t.marketBadge);
+      setText(`txt-market-title`, t.marketTitle);
+      setText(`txt-market-desc`, t.marketDesc);
+      const chipsWrap = document.getElementById(`txt-market-chips`);
+      if (chipsWrap) {
+        chipsWrap.innerHTML = t.marketChips.map(c => `<span class="info-chip">${c}</span>`).join(``);
+      }
+
+      setText(`txt-letter-kicker`, t.letterKicker);
+      setText(`txt-letter-heading`, t.letterHeading);
+      setText(`txt-letter-quote`, t.letterQuote);
+      setText(`txt-letter-desc`, t.letterDesc);
+      setText(`txt-letter-start`, t.letterStart);
+
+      setText(`txt-cert-heading`, t.certHeading);
+      setText(`txt-cert-desc`, t.certDesc);
+      setText(`txt-cert-ticket-label`, t.certTicketLabel);
+      setText(`txt-cert-venue`, t.certVenue);
+      setText(`txt-cert-close`, t.certClose);
+
+      const wishPreview = document.getElementById(`txt-cert-wish-preview`);
+      if (wishPreview) {
+        wishPreview.textContent = appState.wishText.trim()
+          ? `${t.certWishPrefix}${appState.wishText.trim()}`
+          : ``;
+      }
+
+      setText(`txt-route-title`, t.routeTitle);
+      setText(`txt-route-intro`, t.routeIntro);
+      setText(`txt-schedule-title`, t.scheduleTitle);
+      setText(`filter-all`, t.filterAll);
+      setText(`filter-ceremony`, t.filterCeremony);
+      setText(`filter-craft`, t.filterCraft);
+      setText(`txt-schedule-note`, t.scheduleNote);
+      setText(`txt-facility-title`, t.facilityTitle);
+      setText(`txt-footer-credit`, t.footerCredit);
+      setText(`txt-footer-notice`, t.footerNotice);
+
+      // Update modal scene SVGs
+      const letterBox = document.getElementById(`letter-scene-box`);
+      if (letterBox) letterBox.innerHTML = getSceneSvg(`letter`);
+      const certBox = document.getElementById(`cert-scene-box`);
+      if (certBox) certBox.innerHTML = getSceneSvg(`reunion`);
+    }
+
+    function renderPuzzleAndProgress() {
+      const t = COPY[appState.lang];
+      const doneCount = appState.completedSteps.length;
+      const pct = Math.round((doneCount / 6) * 100);
+
+      const countBadge = document.getElementById(`txt-progress-count`);
+      if (countBadge) countBadge.textContent = `${doneCount} / 6 ${t.progressSuffix}`;
+
+      const fillBar = document.getElementById(`progress-fill-bar`);
+      if (fillBar) fillBar.style.width = `${pct}%`;
+
+      const certBtn = document.getElementById(`btn-view-cert`);
+      if (certBtn) certBtn.style.display = doneCount === 6 ? `inline-flex` : `none`;
+
+      const grid = document.getElementById(`puzzle-grid`);
+      if (!grid) return;
+
+      if (doneCount === 6) grid.classList.add(`is-complete`);
+      else grid.classList.remove(`is-complete`);
+
+      let html = ``;
+      for (let i = 0; i < 6; i++) {
+        const stepNum = i + 1;
+        const unlocked = appState.completedSteps.includes(stepNum);
+        html += `
+          <div class="puzzle-tile ${unlocked ? `is-unlocked` : ``}">
+            ${getPuzzleTileSvg(i)}
+            <div class="puzzle-lock-overlay" aria-hidden="true">
+              <i data-lucide="footprints" width="16" height="16"></i>
+              <span>0${stepNum}</span>
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderTimeline() {
+      const t = COPY[appState.lang];
+      const lang = appState.lang;
+      const container = document.getElementById(`mission-timeline`);
+      if (!container) return;
+
+      let html = ``;
+      STEPS_DATA.forEach((item, idx) => {
+        const isDone = appState.completedSteps.includes(item.step);
+        const speechClass = item.speechTone === `pink` ? `is-pink` : (item.speechTone === `jade` ? `is-jade` : ``);
+
+        let extraControl = ``;
+        if (item.hasQuiz) {
+          const solved = appState.quizSolved;
+          extraControl = `
+            <div class="mini-quiz-group">
+              <span class="input-label">${t.quizLabel}</span>
+              <div class="quiz-options">
+                <button type="button" class="quiz-btn ${solved ? `is-correct` : ``}" onclick="answerQuiz(true)">${t.quizOpt1}</button>
+                <button type="button" class="quiz-btn" id="quiz-wrong-btn" onclick="answerQuiz(false)">${t.quizOpt2}</button>
+              </div>
+              <p class="quiz-feedback" id="quiz-feedback-msg">${solved ? t.quizCorrectMsg : ``}</p>
+            </div>
+          `;
+        }
+        if (item.hasWishInput) {
+          extraControl = `
+            <div class="input-field-group">
+              <label class="input-label" for="wish-text-input">${t.wishInputLabel}</label>
+              <input type="text" id="wish-text-input" class="pill-input" maxlength="40" value="${escapeHtml(appState.wishText)}" placeholder="${t.wishPlaceholder}" oninput="updateWishText(this.value)">
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="step-card ${isDone ? `is-done` : ``}" data-theme="${item.theme}" id="step-card-${item.step}">
+            <div class="step-top-row">
+              <div class="step-badge-group">
+                <span class="step-num-pill">STEP 0${item.step}</span>
+                <span class="zone-pill">${item.zone}</span>
+              </div>
+              <span class="status-pill ${isDone ? `is-done` : ``}">
+                <i data-lucide="${isDone ? `check-circle-2` : `circle-dot`}" width="14" height="14"></i>
+                <span>${isDone ? t.statusDone : t.statusWaiting}</span>
+              </span>
+            </div>
+
+            <h3 class="step-heading">${item.title[lang]}</h3>
+
+            <div class="scene-frame">
+              ${getSceneSvg(item.scene)}
+            </div>
+
+            <div class="speech-row ${speechClass}">
+              <span class="speaker-tag">${item.speaker[lang]}</span>
+              <p class="speech-text">${item.speech[lang]}</p>
+            </div>
+
+            <div class="mission-box">
+              <span class="mission-box-label">
+                <i data-lucide="flag" width="14" height="14"></i>
+                <span>${t.missionLabel}</span>
+              </span>
+              <p class="mission-box-title">${item.missionTitle[lang]}</p>
+              <p class="mission-box-desc">${item.missionDesc[lang]}</p>
+              <p class="mission-box-desc"><strong>${t.criteriaPrefix}</strong>${item.criteria[lang]}</p>
+              ${extraControl}
+            </div>
+
+            <button type="button" class="btn-pill ${isDone ? `btn-completed` : `btn-primary`}" onclick="toggleStepComplete(${item.step})">
+              <i data-lucide="${isDone ? `check` : `stamp`}" width="20" height="20"></i>
+              <span>${isDone ? t.stampedBtn : t.stampBtn}</span>
+            </button>
+
+            <div class="hint-reveal ${isDone ? `is-visible` : ``}">
+              <span class="hint-tag">
+                <i data-lucide="sparkles" width="15" height="15"></i>
+                <span>${t.hintLabel}</span>
+              </span>
+              <p class="hint-quote">${item.hint[lang]}</p>
+            </div>
+          </article>
+        `;
+
+        // Footprint connector between steps
+        if (idx < STEPS_DATA.length - 1) {
+          const legColor = idx % 2 === 0 ? `var(--kongi-fin)` : `var(--byeoli-fin)`;
+          html += `
+            <div class="footprint-connector ${isDone ? `is-done` : ``}" aria-hidden="true">
+              <svg class="footprint-svg" viewBox="0 0 64 54">
+                <g class="footprint-path" fill="${isDone ? `var(--primary)` : legColor}">
+                  <!-- Left Little Fin-Footprint -->
+                  <ellipse cx="20" cy="14" rx="5.5" ry="7.5" transform="rotate(-14 20 14)" />
+                  <circle cx="15" cy="4" r="2.2" />
+                  <circle cx="21" cy="3" r="2.2" />
+                  <!-- Right Little Fin-Footprint -->
+                  <ellipse cx="42" cy="38" rx="5.5" ry="7.5" transform="rotate(14 42 38)" />
+                  <circle cx="40" cy="27" r="2.2" />
+                  <circle cx="46" cy="28" r="2.2" />
+                </g>
+              </svg>
+            </div>
+          `;
+        }
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderGuideTab() {
+      const lang = appState.lang;
+
+      // Route list
+      const routeEl = document.getElementById(`route-list`);
+      if (routeEl) {
+        routeEl.innerHTML = ROUTE_DATA.map(r => `
+          <div class="route-item">
+            <span class="route-num">${r.num}</span>
+            <div class="route-info">
+              <span class="route-zone">${r.zone}</span>
+              <span class="route-desc">${lang === `ko` ? r.ko : r.en}</span>
+            </div>
+          </div>
+        `).join(``);
+      }
+
+      // Schedule list
+      const schedEl = document.getElementById(`schedule-list`);
+      if (schedEl) {
+        const filtered = SCHEDULE_DATA.filter(s =>
+          appState.scheduleFilter === `all` || s.cat === appState.scheduleFilter
+        );
+        schedEl.innerHTML = filtered.map(s => `
+          <div class="schedule-item">
+            <div class="schedule-top">
+              <span class="schedule-tag ${s.cat === `craft` ? `is-craft` : `is-ceremony`}">
+                ${lang === `ko` ? s.tagKo : s.tagEn}
+              </span>
+              <span class="schedule-time">${lang === `ko` ? s.time : s.timeEn}</span>
+            </div>
+            <p class="schedule-name">${lang === `ko` ? s.nameKo : s.nameEn}</p>
+            <p class="schedule-detail">${lang === `ko` ? s.descKo : s.descEn}</p>
+          </div>
+        `).join(``);
+      }
+
+      // Facility Grid
+      const facEl = document.getElementById(`facility-grid`);
+      if (facEl) {
+        facEl.innerHTML = FACILITY_DATA.map(f => {
+          const toneClass = f.tone === `pink` ? `is-pink` : (f.tone === `blue` ? `is-blue` : (f.tone === `warm` ? `is-warm` : ``));
+          return `
+            <div class="facility-item">
+              <div class="facility-icon-circle ${toneClass}">
+                <i data-lucide="${f.icon}" width="20" height="20"></i>
+              </div>
+              <p class="facility-title">${lang === `ko` ? f.titleKo : f.titleEn}</p>
+              <p class="facility-desc">${lang === `ko` ? f.descKo : f.descEn}</p>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    function renderAll() {
+      renderStaticText();
+      renderPuzzleAndProgress();
+      renderTimeline();
+      renderGuideTab();
+      refreshIcons();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    // =========================================================================
+    // 4. INTERACTIONS & STATE PERSISTENCE (Hoisted function declarations)
+    // =========================================================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            lang: appState.lang,
+            completedSteps: appState.completedSteps,
+            quizSolved: appState.quizSolved,
+            wishText: appState.wishText,
+            introDismissed: appState.introDismissed
+          });
+        } catch (err) {
+          // Graceful fallback in standalone browser
+        }
+      }
+    }
+
+    function toggleLanguage() {
+      appState.lang = appState.lang === `ko` ? `en` : `ko`;
+      renderAll();
+      persistState();
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      const missionBtn = document.getElementById(`tab-btn-mission`);
+      const guideBtn = document.getElementById(`tab-btn-guide`);
+      const missionPanel = document.getElementById(`panel-mission`);
+      const guidePanel = document.getElementById(`panel-guide`);
+
+      if (missionBtn) missionBtn.classList.toggle(`is-active`, tabName === `mission`);
+      if (guideBtn) guideBtn.classList.toggle(`is-active`, tabName === `guide`);
+      if (missionPanel) missionPanel.classList.toggle(`is-active`, tabName === `mission`);
+      if (guidePanel) guidePanel.classList.toggle(`is-active`, tabName === `guide`);
+    }
+
+    function setScheduleFilter(filterVal) {
+      appState.scheduleFilter = filterVal;
+      const buttons = document.querySelectorAll(`.filter-pill`);
+      buttons.forEach(btn => {
+        btn.classList.toggle(`is-active`, btn.dataset.filter === filterVal);
+      });
+      renderGuideTab();
+      refreshIcons();
+    }
+
+    function answerQuiz(isCorrect) {
+      const t = COPY[appState.lang];
+      const msgEl = document.getElementById(`quiz-feedback-msg`);
+      const wrongBtn = document.getElementById(`quiz-wrong-btn`);
+
+      if (isCorrect) {
+        appState.quizSolved = true;
+        if (msgEl) msgEl.textContent = t.quizCorrectMsg;
+        const correctBtns = document.querySelectorAll(`.quiz-btn`);
+        if (correctBtns.length > 0) correctBtns[0].classList.add(`is-correct`);
+        if (wrongBtn) wrongBtn.classList.remove(`is-wrong`);
+        persistState();
+      } else {
+        if (msgEl) msgEl.textContent = t.quizWrongMsg;
+        if (wrongBtn) wrongBtn.classList.add(`is-wrong`);
+      }
+    }
+
+    function updateWishText(val) {
+      appState.wishText = val;
+      const wishPreview = document.getElementById(`txt-cert-wish-preview`);
+      if (wishPreview) {
+        const t = COPY[appState.lang];
+        wishPreview.textContent = val.trim() ? `${t.certWishPrefix}${val.trim()}` : ``;
+      }
+      persistState();
+    }
+
+    function toggleStepComplete(stepNum) {
+      const idx = appState.completedSteps.indexOf(stepNum);
+      let justCompletedAll = false;
+
+      if (idx === -1) {
+        appState.completedSteps.push(stepNum);
+        appState.completedSteps.sort((a, b) => a - b);
+        if (appState.completedSteps.length === 6) {
+          justCompletedAll = true;
+        }
+      } else {
+        appState.completedSteps.splice(idx, 1);
+      }
+
+      renderPuzzleAndProgress();
+      renderTimeline();
+      refreshIcons();
+      persistState();
+
+      if (justCompletedAll) {
+        openCelebration(true);
+      }
+    }
+
+    function completeAllForDemo() {
+      appState.completedSteps = [1, 2, 3, 4, 5, 6];
+      appState.quizSolved = true;
+      renderPuzzleAndProgress();
+      renderTimeline();
+      refreshIcons();
+      persistState();
+      openCelebration(true);
+    }
+
+    function handleResetDemo(btn) {
+      const t = COPY[appState.lang];
+      const span = btn ? btn.querySelector(`span`) : null;
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        if (span) span.textContent = t.resetArm;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (span) span.textContent = COPY[appState.lang].resetDemo;
+          }
+        }, 3200);
+        return;
+      }
+      if (btn) btn.dataset.armed = `false`;
+      appState.completedSteps = [];
+      appState.quizSolved = false;
+      appState.wishText = ``;
+      renderAll();
+      persistState();
+    }
+
+    function openLetterModal() {
+      const modal = document.getElementById(`letter-modal`);
+      if (modal) modal.classList.add(`is-open`);
+    }
+
+    function closeLetterModal() {
+      const modal = document.getElementById(`letter-modal`);
+      if (modal) modal.classList.remove(`is-open`);
+      appState.introDismissed = true;
+      persistState();
+    }
+
+    function openCelebration(withFireworks) {
+      const t = COPY[appState.lang];
+      const wishPreview = document.getElementById(`txt-cert-wish-preview`);
+      if (wishPreview) {
+        wishPreview.textContent = appState.wishText.trim()
+          ? `${t.certWishPrefix}${appState.wishText.trim()}`
+          : ``;
+      }
+      const modal = document.getElementById(`celebration-modal`);
+      if (modal) modal.classList.add(`is-open`);
+      if (withFireworks) launchFireworks();
+    }
+
+    function closeCelebrationModal() {
+      const modal = document.getElementById(`celebration-modal`);
+      if (modal) modal.classList.remove(`is-open`);
+      stopFireworks();
+    }
+
+    // =========================================================================
+    // 5. FIREWORKS & SPARKLES CANVAS ANIMATION
+    // =========================================================================
+    let fireworksAnimId = null;
+    let particles = [];
+
+    function launchFireworks() {
+      const prefersReduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      if (prefersReduced) return;
+
+      const canvas = document.getElementById(`fireworks-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      canvas.classList.add(`is-active`);
+      canvas.width = canvas.offsetWidth || window.innerWidth;
+      canvas.height = canvas.offsetHeight || window.innerHeight;
+
+      const cs = getComputedStyle(document.documentElement);
+      const palette = [
+        cs.getPropertyValue(`--primary`).trim(),
+        cs.getPropertyValue(`--celadon-soft`).trim(),
+        cs.getPropertyValue(`--kongi-body`).trim(),
+        cs.getPropertyValue(`--byeoli-body`).trim(),
+        cs.getPropertyValue(`--gold-sparkle`).trim(),
+        cs.getPropertyValue(`--surface-container-low`).trim()
+      ];
+      particles = [];
+
+      function spawnBurst(cx, cy, count) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+          const speed = 2.2 + Math.random() * 4.5;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            size: 3.5 + Math.random() * 4.5,
+            isStar: i % 3 === 0,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            decay: 0.011 + Math.random() * 0.009
+          });
+        }
+      }
+
+      spawnBurst(canvas.width * 0.28, canvas.height * 0.25, 36);
+      spawnBurst(canvas.width * 0.72, canvas.height * 0.22, 36);
+      setTimeout(() => {
+        if (canvas.classList.contains(`is-active`)) {
+          spawnBurst(canvas.width * 0.5, canvas.height * 0.18, 44);
+        }
+      }, 420);
+
+      let frameCount = 0;
+      cancelAnimationFrame(fireworksAnimId);
+
+      function drawStar(x, y, r) {
+        ctx.beginPath();
+        ctx.moveTo(x, y - r * 1.4);
+        ctx.lineTo(x + r * 0.4, y - r * 0.4);
+        ctx.lineTo(x + r * 1.4, y);
+        ctx.lineTo(x + r * 0.4, y + r * 0.4);
+        ctx.lineTo(x, y + r * 1.4);
+        ctx.lineTo(x - r * 0.4, y + r * 0.4);
+        ctx.lineTo(x - r * 1.4, y);
+        ctx.lineTo(x - r * 0.4, y - r * 0.4);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function renderFrame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        frameCount++;
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          if (p.isStar) {
+            drawStar(p.x, p.y, p.size);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        if (particles.length > 0 && frameCount < 240) {
+          fireworksAnimId = requestAnimationFrame(renderFrame);
+        } else {
+          stopFireworks();
+        }
+      }
+      renderFrame();
+    }
+
+    function stopFireworks() {
+      cancelAnimationFrame(fireworksAnimId);
+      fireworksAnimId = null;
+      const canvas = document.getElementById(`fireworks-canvas`);
+      if (canvas) {
+        const ctx = canvas.getContext(`2d`);
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.classList.remove(`is-active`);
+      }
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.lang === `ko` || saved.lang === `en`) appState.lang = saved.lang;
+            if (Array.isArray(saved.completedSteps)) appState.completedSteps = saved.completedSteps;
+            if (typeof saved.quizSolved === `boolean`) appState.quizSolved = saved.quizSolved;
+            if (typeof saved.wishText === `string`) appState.wishText = saved.wishText;
+            if (typeof saved.introDismissed === `boolean`) appState.introDismissed = saved.introDismissed;
+          }
+        } catch (err) {
+          // Use default fresh state
+        }
+      }
+
+      renderAll();
+
+      // Show "엄마의 편지" intro card on first visit for immediate story immersion
+      if (!appState.introDismissed) {
+        openLetterModal();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
